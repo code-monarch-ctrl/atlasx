@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #F0F4F8;
+    --bg-secondary: #E2EAF0;
+    --bg-panel: #FFFFFF;
+    --text-primary: #0E1318;
+    --text-secondary: #4A5568;
+    --border-color: #CBD5E0;
+    --accent: #06B6D4;
+  }
+
+  .dark {
+    --bg-primary: #080C10;
+    --bg-secondary: #0E1318;
+    --bg-panel: #141B22;
+    --text-primary: #E8EDF2;
+    --text-secondary: #8B9AAB;
+    --border-color: #1E2A35;
+    --accent: #22D3EE;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 3px;
+    opacity: 0.5;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-md border;
+    background: rgba(20, 27, 34, 0.7);
+    border-color: rgba(34, 211, 238, 0.1);
+  }
+
+  .glass-light {
+    @apply backdrop-blur-md border;
+    background: rgba(255, 255, 255, 0.75);
+    border-color: rgba(6, 182, 212, 0.15);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 30px rgba(34, 211, 238, 0.4);
+  }
+
+  .btn-primary {
+    @apply relative overflow-hidden px-6 py-3 rounded-lg font-display font-semibold text-sm tracking-wide transition-all duration-300;
+    background: linear-gradient(135deg, #06B6D4, #22D3EE);
+    color: #080C10;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 30px rgba(34, 211, 238, 0.4);
+  }
+
+  .tag {
+    @apply px-2.5 py-0.5 rounded-full text-xs font-mono font-medium tracking-wider;
+    background: rgba(34, 211, 238, 0.1);
+    color: #22D3EE;
+    border: 1px solid rgba(34, 211, 238, 0.2);
+  }
+
+  .input-field {
+    @apply w-full rounded-xl px-4 py-3 text-sm outline-none transition-all duration-300 font-body;
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+  }
+
+  .input-field:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.1);
+  }
+
+  .input-field::placeholder {
+    color: var(--text-secondary);
+  }
+
+  /* Light mode glass override */
+  .light .glass {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(6, 182, 212, 0.15);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-grid {
+    background-image: linear-gradient(rgba(34,211,238,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(34,211,238,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .light .bg-grid {
+    background-image: linear-gradient(rgba(6,182,212,0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(6,182,212,0.05) 1px, transparent 1px);
+  }
+
+  .font-display {
+    font-family: 'Syne', sans-serif;
+  }
+
+  .font-body {
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Animated gradient border */
+@keyframes border-glow {
+  0%, 100% { border-color: rgba(34, 211, 238, 0.3); }
+  50% { border-color: rgba(34, 211, 238, 0.7); }
+}
+
+.border-animate {
+  animation: border-glow 3s ease-in-out infinite;
+}
+
+/* Scan line effect */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scanline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.15), transparent);
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Neon orb */
+.neon-orb {
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+/* Card hover state */
+.country-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.country-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
